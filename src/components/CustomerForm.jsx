@@ -20,7 +20,6 @@ const CustomerForm = () => {
     e.preventDefault();
     try {
       await addDoc(collection(db, "customers"), formData);
-      alert("Saved successfully!");
       setFormData({
         firstName: "",
         surname: "",
@@ -46,7 +45,6 @@ const CustomerForm = () => {
           className="w-full border p-2 rounded"
           pattern="[A-Za-z\s]+"
           required
-          
         />
       </div>
 
@@ -114,7 +112,7 @@ const CustomerForm = () => {
           value={formData.postCode}
           onChange={handleChange}
           className="w-full border p-2 rounded"
-          pattern="[0-9]{3,4,5}"
+          pattern="[0-9]{3,5}"
           required
         />
       </div>

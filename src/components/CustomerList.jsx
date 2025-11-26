@@ -21,13 +21,17 @@ export default function CustomerList() {
     fetchCustomers().then((data) => setCustomers(data));
   }, []);
 
+  const sortedCustomers = [...customers].sort((a, b) =>
+    (a.firstName || "").localeCompare(b.firstName || "")
+  );
+
   return (
     <>
       <div className="flex flex-col items-center justify-center p-4">
         <h1 className="font-bold">Customer List</h1>
 
         <div className="border border-black p-3 rounded-md w-96 h-96 mt-4 overflow-auto flex flex-col items-start">
-          {customers.map((c) => (
+          {sortedCustomers.map((c) => (
             <div key={c.id} className="w-full">{c.firstName}</div>
           ))}
         </div>
