@@ -3,6 +3,7 @@ import CustomerForm from "./components/CustomerForm"
 import Statistics from "./components/Statistics"
 import CustomerList from "./components/CustomerList"
 import CustomerTable from "./components/CustomerTable"
+import CustomerMap from "./components/CustomerMap"
 
 function App() {
 
@@ -14,6 +15,7 @@ function App() {
         <CustomerList/>
       </div>
       <CustomerTable/> 
+      <CustomerMap />
     </>
   )
 }

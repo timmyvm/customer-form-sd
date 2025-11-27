@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
 import { db } from "../firebase/firebase";
 import searchIcon from "../assets/search-svgrepo-com.svg";
 
@@ -23,6 +23,17 @@ export default function CustomerTable() {
     fetchCustomers().then((data) => setCustomers(data));
   }, []);
 
+  const deleteCustomer = async (id) => {
+    const docRef = doc(db, "customers", id);
+    try {
+      await deleteDoc(docRef);
+      setCustomers(customers.filter((c) => c.id !== id));
+    } catch (err) {
+      console.error("Error deleting document:", err);
+      alert("Error deleting document");
+    }
+  };
+
   const tableStyle = {
     borderCollapse: "collapse",
     width: "80%",
@@ -37,6 +48,7 @@ export default function CustomerTable() {
   return (
     <>
       <div className="mx-auto max-w-7xl p-4 pb-16">
+        <h1 className="font-bold">Customer Table</h1>
         <div className="flex items-center max-w-md bg-white border border-gray-300 rounded-lg mb-4">
           <img src={searchIcon} alt="Search Icon" className="w-6 h-6 ml-3" />
           <input
@@ -49,7 +61,6 @@ export default function CustomerTable() {
           />
         </div>
 
-        <h1 className="font-bold">Customer Table</h1>
         <table style={tableStyle}>
           <thead>
             <tr>
@@ -60,6 +71,7 @@ export default function CustomerTable() {
               <th style={thTdStyle}>Gender</th>
               <th style={thTdStyle}>Indigenous</th>
               <th style={thTdStyle}>Postcode</th>
+              <th style={thTdStyle}>Delete</th>
             </tr>
           </thead>
 
@@ -78,11 +90,19 @@ export default function CustomerTable() {
                     <td style={thTdStyle}>{c.gender}</td>
                     <td style={thTdStyle}>{c.indigenous}</td>
                     <td style={thTdStyle}>{c.postCode}</td>
+                    <td style={thTdStyle}>
+                      <button
+                        onClick={() => deleteCustomer(c.id)}
+                        className="border px-2 rounded-xs cursor-pointer"
+                      >
+                        Delete
+                      </button>
+                    </td>
                   </tr>
                 ))
             ) : (
               <tr>
-                <td style={thTdStyle} colSpan={6}>
+                <td style={thTdStyle} colSpan={8}>
                   Loading...
                 </td>
               </tr>

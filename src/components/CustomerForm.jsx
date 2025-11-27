@@ -112,7 +112,7 @@ const CustomerForm = () => {
           value={formData.postCode}
           onChange={handleChange}
           className="w-full border p-2 rounded"
-          pattern="[0-9]{3,5}"
+          pattern="3[0-9]{3}"
           required
         />
       </div>
